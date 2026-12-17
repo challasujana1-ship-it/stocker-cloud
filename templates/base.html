@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stocker-A | Paper Trading</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav><a class="brand" href="/">STOCKER-A</a><div><a href="/">Home</a>
+{% if session.get('email') %}<a href="/dashboard">Dashboard</a><a href="/logout">Logout</a>
+{% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}</div></nav>
+<main>{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}
+<div class="alert {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>STOCKER-A · Educational paper-trading project · No real money or broker connection</footer></body></html>

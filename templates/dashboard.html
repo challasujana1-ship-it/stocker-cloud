@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}<div class="welcome"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Hello, {{session.get('name')}}!</h1><p>Manage your virtual portfolio and practice trades.</p></div></div>
+<div class="stats"><div><span>Available virtual cash</span><strong>{{user.cash|money}}</strong></div><div><span>Portfolio market value</span><strong>{{portfolio_value|money}}</strong></div><div><span>Portfolio total</span><strong>{{(portfolio_value + (user.cash|float))|money}}</strong></div></div>
+<div class="two-col"><section class="panel"><h2>Place a practice trade</h2><form method="post" action="/trade">
+<label>Stock</label><select name="symbol">{% for symbol,s in stocks.items() %}<option value="{{symbol}}">{{symbol}} — {{s.name}} ({{s.price|money}})</option>{% endfor %}</select>
+<label>Action</label><select name="side"><option value="buy">Buy</option><option value="sell">Sell</option></select>
+<label>Quantity</label><input type="number" name="quantity" min="1" max="100000" value="1" required><button class="btn">Submit practice order</button></form>
+<p class="note">Orders use virtual cash and sample prices only.</p></section>
+<section class="panel"><h2>My holdings</h2>{% if holdings %}<table><tr><th>Stock</th><th>Quantity</th><th>Sample price</th></tr>
+{% for symbol,h in holdings.items() %}<tr><td>{{symbol}}</td><td>{{h.quantity}}</td><td>{{stocks[symbol].price|money}}</td></tr>{% endfor %}</table>{% else %}<p>No holdings yet. Place a practice buy order.</p>{% endif %}</section></div>
+<section class="panel"><h2>Recent transactions</h2>{% if transactions %}<table><tr><th>Time</th><th>Action</th><th>Stock</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+{% for t in transactions %}<tr><td>{{t.created[:19].replace('T',' ')}}</td><td>{{t.side}}</td><td>{{t.symbol}}</td><td>{{t.quantity}}</td><td>{{t.price|money}}</td><td>{{t.total|money}}</td></tr>{% endfor %}</table>{% else %}<p>No transactions yet.</p>{% endif %}</section>
+{% endblock %}

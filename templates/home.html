@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">LEARN · PRACTICE · TRACK</p><h1>Practice stock trading<br>without risking real money.</h1>
+<p>STOCKER-A is a cloud-ready stock trading application built with Flask and AWS DynamoDB.</p>
+<a class="btn" href="/register">Create free practice account</a></div><div class="hero-card"><span>Virtual starting balance</span><strong>₹1,00,000</strong><small>Demo balance · Not real funds</small></div></section>
+<h2>Sample market watch</h2><div class="grid">{% for symbol,s in stocks.items() %}<div class="stock"><b>{{symbol}}</b><span>{{s.name}}</span><strong>{{s.price|money}}</strong></div>{% endfor %}</div>
+<p class="note">Prices are fixed sample values for the college project. They are not live market prices or investment recommendations.</p>
+{% endblock %}
